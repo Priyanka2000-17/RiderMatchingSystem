@@ -15,7 +15,7 @@ public class DriverService
 
     public async Task GoOnlineAsync(long driverId)
     {
-        var driver = await _context.Drivers
+        var driver = await _context.TblDrivers
             .FirstOrDefaultAsync(x => x.Id == driverId);
 
         if (driver == null)
@@ -31,7 +31,7 @@ public class DriverService
         long driverId,
         UpdateDriverLocationDto dto)
     {
-        var driver = await _context.Drivers
+        var driver = await _context.TblDrivers
             .FirstOrDefaultAsync(x => x.Id == driverId);
 
         if (driver == null)

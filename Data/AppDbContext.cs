@@ -9,10 +9,10 @@ namespace RideMatchingSystem.Data
         { 
         }
 
-        public DbSet<Driver> Drivers { get; set; }
+        public DbSet<Driver> TblDrivers { get; set; }
 
         public DbSet<Rider> TblRiders { get; set; }
 
-        public DbSet<RiderRequest> RidersRequest { get; set; }
+        public DbSet<RiderRequest> TblRiderRequests { get; set; }
     }
 }

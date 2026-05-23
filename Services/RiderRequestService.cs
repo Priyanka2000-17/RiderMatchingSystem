@@ -23,6 +23,8 @@ public class RiderRequestService
 
         var rideRequest = new RiderRequest
         {
+            RiderId = dto.Id,
+
             PickupLatitude = dto.PickupLatitude,
 
             PickupLongitude = dto.PickupLongitude,
@@ -30,7 +32,7 @@ public class RiderRequestService
             Status = RideStatus.Searching.ToString(),
         };
 
-        var nearestDriver = await _context.Drivers
+        var nearestDriver = await _context.TblDrivers
             .Where(x => x.IsOnline && x.IsAvailable)
             .OrderBy(x =>
                 Math.Sqrt(
@@ -57,7 +59,7 @@ public class RiderRequestService
                 RideStatus.NoDriverFound.ToString();
         }
 
-        _context.RidersRequest.Add(rideRequest);
+        _context.TblRiderRequests.Add(rideRequest);
 
         await _context.SaveChangesAsync();
 
@@ -69,7 +71,7 @@ public class RiderRequestService
     public async Task<RiderRequest?> GetRideRequestAsync(
         long rideRequestId)
     {
-        return await _context.RidersRequest
+        return await _context.TblRiderRequests
             .Include(x => x.Driver)
             .Include(x => x.Rider)
             .FirstOrDefaultAsync(
@@ -80,7 +82,7 @@ public class RiderRequestService
         long rideRequestId,
         RideStatus status)
     {
-        var rideRequest = await _context.RidersRequest
+        var rideRequest = await _context.TblRiderRequests
             .FirstOrDefaultAsync(
                 x => x.Id == rideRequestId);
 
@@ -94,7 +96,7 @@ public class RiderRequestService
         {
             if (rideRequest.DriverId.HasValue)
             {
-                var driver = await _context.Drivers
+                var driver = await _context.TblDrivers
                     .FirstOrDefaultAsync(
                         x => x.Id ==
                         rideRequest.DriverId.Value);
